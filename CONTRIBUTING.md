@@ -1,5 +1,10 @@
 # 브랜치 · 커밋 룰
 
+# antigravity 스킬
+
+https://github.com/Jamkris/everything-gemini-code/blob/main/docs/ko-KR/README.md
+-> 해커톤 , 개발용 스킬 모음집
+
 ## 브랜치
 
 - `main`: 항상 실행 가능한 상태로 유지합니다. 직접 push하지 않고 PR로 합칩니다.
