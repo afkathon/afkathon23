@@ -8,5 +8,7 @@ htmlcov/
 dist/
 node_modules/
 .env
+.env.*
+.env_*
 .vercel
 

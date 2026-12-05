@@ -6,6 +6,7 @@ import {
   Clock,
   Trash2,
   AlertCircle,
+  Play,
 } from "lucide-react";
 import { useInterviewStore } from "../store/interviewStore";
 
@@ -18,6 +19,9 @@ export const InterviewSheet: React.FC = () => {
     toggleQuestionSelection,
     timings,
     getFormattedMarkdown,
+    liveSession,
+    startLiveInterview,
+    resumeLiveInterview,
   } = useInterviewStore();
 
   const [copied, setCopied] = useState(false);
@@ -114,8 +118,18 @@ export const InterviewSheet: React.FC = () => {
         )}
       </div>
 
-      {/* Export Action Buttons */}
+      {/* Export & Live Mode Action Buttons */}
       <div className="space-y-2 pt-2 border-t border-paper-border">
+        <button
+          type="button"
+          onClick={liveSession ? resumeLiveInterview : startLiveInterview}
+          disabled={selectedCards.length === 0 && !liveSession}
+          className="w-full py-2.5 px-3 rounded-xl bg-espresso-800 hover:bg-espresso-700 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-2xs transition-all"
+        >
+          <Play className="w-3.5 h-3.5 fill-current" />
+          <span>{liveSession ? "진행 중인 면접 이어하기" : "실시간 면접 시작"}</span>
+        </button>
+
         <button
           type="button"
           onClick={handleCopy}

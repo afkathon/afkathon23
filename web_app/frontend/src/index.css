@@ -10,7 +10,7 @@
     --swatch-beige: #F5F5DC;
     --swatch-espresso: #6D3B07;
 
-    /* Semantic tokens */
+    /* Semantic tokens (Light) */
     --bg-canvas: #F8F6F1;
     --card-surface: #FFFFFF;
     --border-subtle: #E4DCD3;
@@ -20,6 +20,25 @@
     --text-muted: #8E694D;
     --accent: #D47E30;
     --accent-hover: #BC6B22;
+    --scroll-track: #F2ECE3;
+    --scroll-thumb: #CEBFB2;
+    --scroll-thumb-hover: #A18E7F;
+  }
+
+  .dark {
+    /* Semantic tokens (Dark Warm Editorial) */
+    --bg-canvas: #14100E;
+    --card-surface: #1E1815;
+    --border-subtle: #362B25;
+    --border-strong: #4D3D34;
+    --text-primary: #F5EFE6;
+    --text-secondary: #D4C3B4;
+    --text-muted: #A38E7D;
+    --accent: #E28F41;
+    --accent-hover: #F0A358;
+    --scroll-track: #1E1815;
+    --scroll-thumb: #4D3D34;
+    --scroll-thumb-hover: #6F584B;
   }
 
   html, body {
@@ -29,6 +48,7 @@
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.01em;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   /* Accessible instant focus visible */
@@ -40,9 +60,13 @@
 
 /* Crisp Paper Card Shadow */
 .paper-card {
-  background-color: #FFFFFF;
+  background-color: var(--card-surface);
   border: 1px solid var(--border-subtle);
   box-shadow: 0 1px 3px rgba(42, 24, 16, 0.04), 0 4px 12px rgba(42, 24, 16, 0.02);
+}
+
+.dark .paper-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .paper-card-interactive {
@@ -54,18 +78,22 @@
   box-shadow: 0 4px 12px rgba(42, 24, 16, 0.06);
 }
 
+.dark .paper-card-interactive:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
 /* Clean Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F2ECE3;
+  background: var(--scroll-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #CEBFB2;
+  background: var(--scroll-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A18E7F;
+  background: var(--scroll-thumb-hover);
 }

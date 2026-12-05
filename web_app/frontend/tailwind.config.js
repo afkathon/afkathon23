@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -44,6 +45,16 @@ export default {
           muted: "#F2ECE3",
           border: "#E4DCD3",
           borderStrong: "#CEBFB2",
+        },
+        darkpaper: {
+          canvas: "#14100E",
+          card: "#1E1815",
+          muted: "#28201C",
+          border: "#362B25",
+          borderStrong: "#4D3D34",
+          text: "#F5EFE6",
+          subtext: "#D4C3B4",
+          dim: "#A38E7D",
         },
       },
       fontFamily: {

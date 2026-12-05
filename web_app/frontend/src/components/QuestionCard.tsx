@@ -9,6 +9,7 @@ import {
   HelpCircle,
   Briefcase,
   Loader2,
+  ExternalLink,
 } from "lucide-react";
 import { QuestionCardData } from "../types";
 import { useInterviewStore } from "../store/interviewStore";
@@ -16,9 +17,16 @@ import { useInterviewStore } from "../store/interviewStore";
 interface QuestionCardProps {
   card: QuestionCardData;
   index: number;
+  isHighlighted?: boolean;
+  onJumpToSource?: (questionId: string) => void;
 }
 
-export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
+export const QuestionCard: React.FC<QuestionCardProps> = ({
+  card,
+  index,
+  isHighlighted = false,
+  onJumpToSource,
+}) => {
   const {
     selectedQuestionIds,
     toggleQuestionSelection,
@@ -34,8 +42,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
 
   return (
     <div
+      id={`question-card-${card.id}`}
       className={`rounded-2xl transition-all duration-150 border ${
-        isSelected
+        isHighlighted
+          ? "bg-white border-amber-400 ring-2 ring-amber-400/70 shadow-md"
+          : isSelected
           ? "bg-white border-terracotta-500 ring-2 ring-terracotta-500/20 shadow-sm"
           : "bg-white border-paper-border hover:border-paper-borderStrong shadow-2xs"
       } p-5 sm:p-6 mb-4 relative overflow-hidden`}
@@ -112,11 +123,31 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
         </button>
 
         {isQuoteOpen && (
-          <div className="px-3.5 pb-3 pt-1 border-t border-paper-border">
+          <div className="px-3.5 pb-3 pt-1 border-t border-paper-border space-y-2">
             {card.source_quote ? (
-              <p className="text-xs text-espresso-900 italic bg-white p-3 rounded-lg border-l-3 border-terracotta-500 font-mono leading-relaxed shadow-2xs">
-                "{card.source_quote}"
-              </p>
+              <>
+                <p
+                  onClick={() => onJumpToSource?.(card.id)}
+                  title={onJumpToSource ? "클릭하여 원문에서 위치 보기" : undefined}
+                  className={`text-xs text-espresso-900 italic bg-white p-3 rounded-lg border-l-3 border-terracotta-500 font-mono leading-relaxed shadow-2xs ${
+                    onJumpToSource ? "cursor-pointer hover:bg-amber-50/60 transition-colors" : ""
+                  }`}
+                >
+                  "{card.source_quote}"
+                </p>
+                {onJumpToSource && (
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => onJumpToSource(card.id)}
+                      className="inline-flex items-center space-x-1 text-[11px] font-semibold text-terracotta-700 hover:text-terracotta-600 transition-colors"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>원문에서 하이라이트 위치 보기</span>
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
               <p className="text-xs text-chestnut-400 italic p-1">
                 자소서 원문에 명시적 인용 문장이 없습니다 (AI 역량 추론 질문).

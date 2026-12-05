@@ -21,13 +21,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.core.llm_service import generate_followup, generate_question_cards
+from app.core.llm_service import (
+    generate_followup,
+    generate_live_followups,
+    generate_live_summary,
+    generate_question_cards,
+)
 from app.core.parser import extract_text_from_bytes, normalize_text
 from app.middleware import ObservabilityMiddleware
 from app.schemas import (
     AnalyzeResponse,
     FollowUpRequest,
     FollowUpResponse,
+    LiveFollowUpRequest,
+    LiveFollowUpResponse,
+    LiveSummaryRequest,
+    LiveSummaryResponse,
     TimingsMs,
 )
 
@@ -134,6 +143,7 @@ async def analyze(
             llm_ms=llm_ms,
             verify_ms=verify_ms,
         ),
+        cover_letter=extracted_text,
     )
 
 
@@ -146,6 +156,7 @@ async def followup(req: FollowUpRequest):
             cover_letter=req.cover_letter,
             jd=req.jd or "",
             history=req.history or [],
+            api_key=req.api_key,
         )
         return response
     except ValueError as exc:
@@ -155,6 +166,57 @@ async def followup(req: FollowUpRequest):
         raise HTTPException(
             status_code=500,
             detail=f"꼬리질문 생성 중 AI 서비스 오류가 발생했습니다: {exc}",
+        )
+
+
+@app.post("/api/live/followup", response_model=LiveFollowUpResponse)
+async def live_followup(req: LiveFollowUpRequest):
+    """실시간 면접 중 지원자 답변 메모를 바탕으로 2~3개 방향별 꼬리질문을 생성한다."""
+    llm_start = time.perf_counter()
+    try:
+        response = generate_live_followups(
+            card=req.card,
+            answer_memo=req.answer_memo,
+            cover_letter=req.cover_letter or "",
+            jd=req.jd or "",
+            thread=req.thread or [],
+            api_key=req.api_key,
+        )
+        response.llm_ms = round((time.perf_counter() - llm_start) * 1000)
+        return response
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        logger.error(f"Live followup generation error: {exc}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"실시간 꼬리질문 생성 중 AI 서비스 오류가 발생했습니다: {exc}",
+        )
+
+
+@app.post("/api/live/summary", response_model=LiveSummaryResponse)
+async def live_summary(req: LiveSummaryRequest):
+    """실시간 면접 종료 시 답변·꼬리질문·검증 상태를 종합한 근거 중심 요약 리포트를 생성한다."""
+    llm_start = time.perf_counter()
+    try:
+        response = generate_live_summary(
+            candidate_name=req.candidate_name,
+            target_role=req.target_role,
+            records=req.records,
+            cover_letter=req.cover_letter or "",
+            jd=req.jd or "",
+            total_elapsed_sec=req.total_elapsed_sec,
+            api_key=req.api_key,
+        )
+        response.llm_ms = round((time.perf_counter() - llm_start) * 1000)
+        return response
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        logger.error(f"Live summary generation error: {exc}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"면접 요약 리포트 생성 중 AI 서비스 오류가 발생했습니다: {exc}",
         )
 
 
