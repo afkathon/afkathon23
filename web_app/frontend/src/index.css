@@ -4,47 +4,68 @@
 
 @layer base {
   :root {
-    --bg-primary: #030712;
-    --card-surface: #0f172a;
-    --border-subtle: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
+    /* Image swatches */
+    --swatch-chestnut: #6F4E37;
+    --swatch-terracotta: #D47E30;
+    --swatch-beige: #F5F5DC;
+    --swatch-espresso: #6D3B07;
+
+    /* Semantic tokens */
+    --bg-canvas: #F8F6F1;
+    --card-surface: #FFFFFF;
+    --border-subtle: #E4DCD3;
+    --border-strong: #CEBFB2;
+    --text-primary: #2A1810;
+    --text-secondary: #6F4E37;
+    --text-muted: #8E694D;
+    --accent: #D47E30;
+    --accent-hover: #BC6B22;
   }
 
-  body {
-    background-color: var(--bg-primary);
+  html, body {
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+
+  /* Accessible instant focus visible */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-/* 커스텀 스크롤바 */
+/* Crisp Paper Card Shadow */
+.paper-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 3px rgba(42, 24, 16, 0.04), 0 4px 12px rgba(42, 24, 16, 0.02);
+}
+
+.paper-card-interactive {
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.paper-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(42, 24, 16, 0.06);
+}
+
+/* Clean Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #F2ECE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #CEBFB2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-/* Glassmorphism effects */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-card {
-  background: rgba(30, 41, 59, 0.4);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #A18E7F;
 }

@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "buildCommand": "cd web_app/frontend && npm install && npm run build",
+  "outputDirectory": "web_app/frontend/dist",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api/index.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
