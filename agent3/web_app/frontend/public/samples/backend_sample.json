@@ -1,0 +1,82 @@
+{
+  "is_sample": true,
+  "role": "Backend Engineer",
+  "applicant_name": "이서연",
+  "has_jd": true,
+  "jd_raw": "## [채용 공고] 시니어 백엔드 엔지니어 (Backend Engineer)\n\n### 주요 업무\n- 대규모 트래픽 처리를 위한 고가용성 분산 마이크로서비스 아키텍처 설계 및 개발\n- RDBMS 및 NoSQL 데이터 모델링, 쿼리 성능 튜닝, 캐싱 전략 수립\n- 이벤트 기반 아키텍처(EDA)를 통한 비동기 데이터 파이프라인 및 결제/정산 시스템 구축\n\n### 자격 요건\n- Java/Spring Boot 또는 Python/FastAPI 기반 실무 백엔드 개발 3년 이상\n- 대용량 데이터베이스 샤딩, 복제 및 트랜잭션 격리 수준에 대한 깊은 이해\n- Kafka, Redis, RabbitMQ 등을 활용한 메시징 큐 기반 비동기 시스템 구축 경험",
+  "resume_raw": "# 이서연 | Backend Engineer (3년차)\n\n## 기술 스택\n- Languages & Frameworks: Java 17, Spring Boot 3.x, Python, FastAPI\n- Database & Cache: PostgreSQL, MySQL, Redis, DynamoDB\n- Infra & Messaging: Kafka, AWS (ECS, RDS, S3), Docker, Terraform\n\n## 경력 사항\n\n### (주)핀테크랩스 | Backend Engineer (2022.01 ~ 현재)\n- 실시간 가맹점 거래 정산 및 결제 승인 API 마이크로서비스 설계/운영\n- Redis 분산 락(Redisson)과 비관적 락(Pessimistic Lock)을 조합하여 동시 인입 3,000 TPS 환경에서 재고 차감 및 중복 결제 정합성 100% 보장\n- 결제 승인 트랜잭션과 알림/외부 연동 로직을 Apache Kafka 기반 이벤트 드리븐 구조로 분리하여 평균 응답 지연 시간 240ms에서 45ms로 81% 단축\n- PostgreSQL 대용량 거래 내역 테이블(5,000만 건) 월별 파티셔닝 및 복합 커버링 인덱스 적용을 통해 Slow Query 응답 속도 4.2초에서 110ms로 개선\n- 외부 PG사 통신 장애 발생 시 계단식 장애 방지를 위해 Resilience4j 기반 서킷 브레이커 및 지수 백오프 재시도 로직 도입",
+  "questions": [
+    {
+      "id": 1,
+      "category": "동시성 제어 및 데이터 정합성",
+      "question": "이력서에 'Redis 분산 락(Redisson)과 비관적 락(Pessimistic Lock)을 조합하여 동시 인입 3,000 TPS 환경에서 재고 차감 및 중복 결제 정합성 100% 보장'이라고 작성하셨습니다. 분산 락과 DB 락을 이중으로 조합하신 구체적인 계층 구조와 락 획득 타임아웃(lease time) 처리 방식을 설명해주실 수 있나요?",
+      "source_quote": "Redis 분산 락(Redisson)과 비관적 락(Pessimistic Lock)을 조합하여 동시 인입 3,000 TPS 환경에서 재고 차감 및 중복 결제 정합성 100% 보장",
+      "quote_verified": true,
+      "intent": "대용량 트래픽 환경에서 동시성 이슈를 해결하기 위한 캐시/DB 레벨 아키텍처 판단력 및 락 경합 병목 제어 역량 검증",
+      "evaluation_criteria": [
+        "분산 락과 비관적 락의 역할 분담 이유 명확성",
+        "Redisson Watchdog 메커니즘 또는 락 만료 시간 산정 기준 이해",
+        "데드락(Deadlock) 방지 대책 제시 여부"
+      ],
+      "previous_reasoning": "결제 및 재고 정합성은 백엔드에서 가장 까다로운 동시성 제어 영역이며, 후보자의 기술적 구현 깊이를 직접 확인할 수 있는 핵심 항목입니다.",
+      "follow_up_hint": "Redis 노드 장애(Failover) 시 스플릿 브레인(Split-Brain) 상황에서 정합성을 어떻게 방어했는지 추가 질문"
+    },
+    {
+      "id": 2,
+      "category": "이벤트 기반 아키텍처(EDA)",
+      "question": "'결제 승인 트랜잭션과 알림/외부 연동 로직을 Apache Kafka 기반 이벤트 드리븐 구조로 분리하여 평균 응답 지연 시간 240ms에서 45ms로 81% 단축'하셨다고 명시하셨습니다. 카프카 프로듀서 발행 실패 시 Transactional Outbox Pattern이나 보상 트랜잭션을 적용하셨는지, 이벤트 유실 방지 전략은 어떻게 마련하셨나요?",
+      "source_quote": "결제 승인 트랜잭션과 알림/외부 연동 로직을 Apache Kafka 기반 이벤트 드리븐 구조로 분리하여 평균 응답 지연 시간 240ms에서 45ms로 81% 단축",
+      "quote_verified": true,
+      "intent": "비동기 분산 메시징 시스템에서 원자성(Atomicity)과 신뢰성 있는 메시지 전송(At-least-once delivery) 설계 역량 검증",
+      "evaluation_criteria": [
+        "DB 트랜잭션과 카프카 발행 간 불일치 해결책(Outbox 패턴 등) 숙지",
+        "컨슈머 멱등성(Idempotency) 처리 및 중복 소비 방지 구현 경험"
+      ],
+      "previous_reasoning": "단순히 지연 시간을 줄인 성과뿐 아니라, 분산 시스템에서 필연적으로 발생하는 메시지 유실/중복 문제에 대한 안전장치를 확인하기 위함입니다.",
+      "follow_up_hint": "컨슈머 렉(Consumer Lag) 발생 시 파티션 리밸런싱 대응 및 알림 처리 지연 대처 방안 질문"
+    },
+    {
+      "id": 3,
+      "category": "대용량 DB 성능 최적화",
+      "question": "'PostgreSQL 대용량 거래 내역 테이블(5,000만 건) 월별 파티셔닝 및 복합 커버링 인덱스 적용을 통해 Slow Query 응답 속도 4.2초에서 110ms로 개선'하셨습니다. 파티션 키 선정 기준과 인덱스 생성 시 테이블 락을 피하기 위해 CONCURRENTLY 옵션을 활용하셨는지 과정을 말씀해 주세요.",
+      "source_quote": "PostgreSQL 대용량 거래 내역 테이블(5,000만 건) 월별 파티셔닝 및 복합 커버링 인덱스 적용을 통해 Slow Query 응답 속도 4.2초에서 110ms로 개선",
+      "quote_verified": true,
+      "intent": "5천만 건 대용량 테이블에 대한 실제 운영 중 무중단 인덱스 적용 및 쿼리 플랜(EXPLAIN ANALYZE) 튜닝 실무 역량 확인",
+      "evaluation_criteria": [
+        "복합 인덱스 컬럼 순서 결정 기준(선택도, Cardinality)",
+        "파티셔닝 프루닝(Partition Pruning) 동작 원리 이해도",
+        "무중단 마이그레이션 경험"
+      ],
+      "previous_reasoning": "JD의 자격요건인 대용량 DB 쿼리 성능 튜닝에 완벽히 부합하며, 구체적인 수치 개선 효과가 명확하여 기술 면접관이 검증하기 적합합니다.",
+      "follow_up_hint": "오래된 월별 파티션 데이터를 콜드 스토리지(S3 등)로 아카이빙하는 라이프사이클 정책에 대해 질문"
+    },
+    {
+      "id": 4,
+      "category": "시스템 장애 격리 및 복원력",
+      "question": "'외부 PG사 통신 장애 발생 시 계단식 장애 방지를 위해 Resilience4j 기반 서킷 브레이커 및 지수 백오프 재시도 로직 도입'을 하셨습니다. 서킷 브레이커의 OPEN/HALF-OPEN 임계치(Failure Rate Threshold)는 어떤 트래픽 통계를 바탕으로 튜닝하셨나요?",
+      "source_quote": "외부 PG사 통신 장애 발생 시 계단식 장애 방지를 위해 Resilience4j 기반 서킷 브레이커 및 지수 백오프 재시도 로직 도입",
+      "quote_verified": true,
+      "intent": "외부 서드파티 의존성이 높은 핀테크 서비스에서 카스케이딩 장애를 차단하고 복구 탄력성을 유지하는 역량 검증",
+      "evaluation_criteria": [
+        "서킷 브레이커 상태 전이 및 헬스 체크 파라미터 이해",
+        "Fallback 로직 수행 시 사용자에게 전달되는 에러 응답 정책"
+      ],
+      "previous_reasoning": "외부 연동 시스템 장애 시 자체 서비스의 가용성을 지키기 위한 아키텍처적 방어 기제를 상세히 검증할 수 있습니다.",
+      "follow_up_hint": "OPEN 상태일 때 큐에 요청을 보관한 후 배치 재처리하는 방식으로 구현했는지 확인"
+    },
+    {
+      "id": 5,
+      "category": "아키텍처 및 직무 적합성",
+      "question": "JD에서 요구하는 '고가용성 분산 마이크로서비스 아키텍처' 관점에서, 현재 재직 중인 회사의 서비스 경계(Bounded Context) 분리 기준은 무엇이었으며 분산 트랜잭션 관리를 위해 사가(Saga) 패턴 등을 검토해보신 적이 있습니까?",
+      "source_quote": "실시간 가맹점 거래 정산 및 결제 승인 API 마이크로서비스 설계/운영",
+      "quote_verified": true,
+      "intent": "단순 API 개발을 넘어 도메인 주도 설계(DDD) 관점의 마이크로서비스 분리 기준 및 서비스 간 트랜잭션 관리 전략 파악",
+      "evaluation_criteria": [
+        "도메인 분리 및 데이터베이스 격리(Database per Service) 원칙 이해",
+        "코레오그래피(Choreography) vs 오케스트레이션(Orchestration) 사가 패턴 비교 능력"
+      ],
+      "previous_reasoning": "JD의 핵심 업무 내용인 분산 마이크로서비스 아키텍처 역량을 지원자의 직무 경험과 직접 연결하여 종합적으로 평가합니다.",
+      "follow_up_hint": "보상 트랜잭션 실패 시 수동 복구(Reconciliation) 배치를 어떻게 설계했는지 질문"
+    }
+  ]
+}
