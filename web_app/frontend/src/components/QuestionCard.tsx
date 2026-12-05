@@ -58,7 +58,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
         <button
           type="button"
           onClick={() => toggleQuestionSelection(card.id)}
-          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
             isSelected
               ? "bg-terracotta-500 text-white shadow-2xs hover:bg-terracotta-600"
               : "bg-paper-muted text-espresso-800 hover:bg-beige-200 border border-paper-border"
@@ -76,7 +76,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
       </div>
 
       {/* Main Question Heading */}
-      <h3 className="text-base sm:text-lg font-bold text-espresso-950 tracking-tight leading-snug mb-3.5">
+      <h3 className="text-base sm:text-lg font-bold text-espresso-950 tracking-tight leading-snug mb-3.5 break-keep">
         {card.question}
       </h3>
 
@@ -95,11 +95,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({ card, index }) => {
             )}
             <span className="font-semibold text-espresso-900">자소서 원문 근거</span>
             {card.quote_verified ? (
-              <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold whitespace-nowrap">
                 원문 100% 일치
               </span>
             ) : (
-              <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 font-semibold whitespace-nowrap">
                 원문 미기재 / 추론
               </span>
             )}

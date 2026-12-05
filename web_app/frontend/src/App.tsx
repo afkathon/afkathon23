@@ -15,8 +15,8 @@ export default function App() {
     <div className="min-h-screen bg-paper-canvas text-espresso-950 flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
-        {errorMessage && (
+      <main className={`flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 ${questions.length > 0 ? 'pb-24 lg:pb-8' : ''}`}>
+        {errorMessage && questions.length > 0 && (
           <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
@@ -52,7 +52,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={resetToLanding}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-espresso-800 bg-paper-muted hover:bg-beige-200 border border-paper-border transition-colors"
+                  className="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-espresso-800 bg-paper-muted hover:bg-beige-200 border border-paper-border transition-colors whitespace-nowrap shrink-0"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>새 분석</span>

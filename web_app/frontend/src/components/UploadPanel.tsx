@@ -5,12 +5,13 @@ import { useInterviewStore } from "../store/interviewStore";
 export const UploadPanel: React.FC = () => {
   const { analyze, isLoading, loadingStep, errorMessage } = useInterviewStore();
 
-  const [inputMode, setInputMode] = useState<"file" | "text">("file");
+  const [inputMode, setInputMode] = useState<"file" | "text">("text");
   const [file, setFile] = useState<File | null>(null);
   const [coverLetterText, setCoverLetterText] = useState("");
   const [jdText, setJdText] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [isJdExpanded, setIsJdExpanded] = useState(true);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -28,13 +29,14 @@ export const UploadPanel: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (inputMode === "file" && !file) {
-      alert("자소서 파일(PDF, TXT, MD)을 선택해 주세요.");
+      setValidationError("자소서 파일(PDF, TXT, MD)을 선택해 주세요.");
       return;
     }
     if (inputMode === "text" && !coverLetterText.trim()) {
-      alert("자소서 내용을 입력해 주세요.");
+      setValidationError("자소서 내용을 입력해 주세요.");
       return;
     }
+    setValidationError(null);
 
     analyze({
       file: inputMode === "file" ? file : null,
@@ -55,22 +57,14 @@ export const UploadPanel: React.FC = () => {
         </div>
 
         {/* Input Mode Tabs */}
-        <div className="flex items-center bg-paper-muted p-1 rounded-lg border border-paper-border text-xs font-medium">
+        <div className="flex items-center bg-paper-muted p-1 rounded-lg border border-paper-border text-xs font-medium shrink-0">
           <button
             type="button"
-            onClick={() => setInputMode("file")}
-            className={`px-3 py-1.5 rounded-md transition-all ${
-              inputMode === "file"
-                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
-                : "text-chestnut-500 hover:text-espresso-900"
-            }`}
-          >
-            파일 업로드
-          </button>
-          <button
-            type="button"
-            onClick={() => setInputMode("text")}
-            className={`px-3 py-1.5 rounded-md transition-all ${
+            onClick={() => {
+              setInputMode("text");
+              setValidationError(null);
+            }}
+            className={`px-3 py-1.5 rounded-md transition-all whitespace-nowrap ${
               inputMode === "text"
                 ? "bg-white text-espresso-900 shadow-2xs font-semibold"
                 : "text-chestnut-500 hover:text-espresso-900"
@@ -78,13 +72,27 @@ export const UploadPanel: React.FC = () => {
           >
             직접 붙여넣기
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setInputMode("file");
+              setValidationError(null);
+            }}
+            className={`px-3 py-1.5 rounded-md transition-all whitespace-nowrap ${
+              inputMode === "file"
+                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
+                : "text-chestnut-500 hover:text-espresso-900"
+            }`}
+          >
+            파일 업로드
+          </button>
         </div>
       </div>
 
-      {errorMessage && (
+      {(validationError || errorMessage) && (
         <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start space-x-2">
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-600" />
-          <span>{errorMessage}</span>
+          <span>{validationError || errorMessage}</span>
         </div>
       )}
 

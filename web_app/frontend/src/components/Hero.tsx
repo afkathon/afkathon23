@@ -15,7 +15,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Main Headline */}
-      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-espresso-950 tracking-tight leading-tight max-w-3xl mx-auto">
+      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-espresso-950 tracking-tight leading-tight max-w-3xl mx-auto break-keep">
         합격 자소서와 채용 공고만으로,
         <br />
         <span className="text-terracotta-500 underline decoration-terracotta-200 decoration-wavy decoration-2 underline-offset-8">
@@ -25,13 +25,14 @@ export const Hero: React.FC = () => {
       </h1>
 
       {/* Subtitle */}
-      <p className="mt-5 text-base sm:text-lg text-chestnut-500 max-w-2xl mx-auto leading-relaxed">
+      <p className="mt-5 text-base sm:text-lg text-chestnut-500 max-w-2xl mx-auto leading-relaxed break-keep">
         AI 환각을 원천 차단하고, <strong className="text-espresso-900 font-semibold">자소서 원문과 100% 일치하는 근거 인용문</strong>과 면접관이 직접 파고들어야 할 핵심 검증 질문 3개를 즉시 도출합니다.
       </p>
 
       {/* Fast Demo CTAs */}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
+          type="button"
           onClick={() => loadSample("pm")}
           disabled={isLoading}
           className="group flex items-center space-x-2 px-5 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 active:bg-terracotta-700 text-white text-sm font-semibold shadow-sm transition-all disabled:opacity-50"
@@ -41,6 +42,7 @@ export const Hero: React.FC = () => {
         </button>
 
         <button
+          type="button"
           onClick={() => loadSample("backend")}
           disabled={isLoading}
           className="group flex items-center space-x-2 px-5 py-3 rounded-xl bg-white hover:bg-paper-muted text-espresso-900 text-sm font-semibold border border-paper-borderStrong shadow-2xs transition-all disabled:opacity-50"
@@ -61,7 +63,7 @@ export const Hero: React.FC = () => {
         </div>
         <div className="flex items-center space-x-1.5">
           <CheckCircle2 className="w-4 h-4 text-terracotta-600" />
-          <span>P1 심층 꼬리질문 탐지</span>
+          <span>원문 기반 심층 꼬리질문 도출</span>
         </div>
       </div>
     </div>

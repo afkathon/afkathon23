@@ -18,10 +18,10 @@ export const InterviewSheet: React.FC = () => {
     toggleQuestionSelection,
     timings,
     getFormattedMarkdown,
-    sessionSnapshotId,
   } = useInterviewStore();
 
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const selectedCards = questions.filter((q) => selectedQuestionIds.includes(q.id));
 
@@ -29,10 +29,12 @@ export const InterviewSheet: React.FC = () => {
     const md = getFormattedMarkdown();
     try {
       await navigator.clipboard.writeText(md);
+      setCopyError(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      alert("클립보드 복사에 실패했습니다.");
+      setCopyError(true);
+      setTimeout(() => setCopyError(false), 3000);
     }
   };
 
@@ -72,12 +74,6 @@ export const InterviewSheet: React.FC = () => {
             {candidateName} ({targetRole})
           </p>
         </div>
-
-        {sessionSnapshotId && (
-          <span className="text-[10px] font-mono text-chestnut-400 bg-paper-canvas px-2 py-0.5 rounded border border-paper-border">
-            {sessionSnapshotId.slice(0, 10)}...
-          </span>
-        )}
       </div>
 
       {/* Selected Items List */}
@@ -130,6 +126,11 @@ export const InterviewSheet: React.FC = () => {
             <>
               <Check className="w-4 h-4 text-white stroke-[2.5]" />
               <span>클립보드에 복사 완료!</span>
+            </>
+          ) : copyError ? (
+            <>
+              <AlertCircle className="w-3.5 h-3.5" />
+              <span>복사 권한이 차단됨 — Markdown 다운로드를 이용해 주세요</span>
             </>
           ) : (
             <>

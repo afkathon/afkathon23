@@ -1,5 +1,5 @@
 import React from "react";
-import { RefreshCw, FileText, ArrowRight } from "lucide-react";
+import { RefreshCw, FileText } from "lucide-react";
 import { useInterviewStore } from "../store/interviewStore";
 
 export const Header: React.FC = () => {
@@ -9,19 +9,20 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-40 w-full border-b border-paper-border bg-paper-canvas/95 backdrop-blur-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <div
+        <button
+          type="button"
           onClick={resetToLanding}
-          className="flex items-center space-x-3 cursor-pointer select-none group"
+          className="flex items-center space-x-3 cursor-pointer select-none group text-left"
         >
-          <div className="w-9 h-9 rounded-lg bg-espresso-700 text-beige-100 flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-terracotta-500 transition-colors">
+          <div className="w-9 h-9 rounded-lg bg-espresso-700 text-beige-100 flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-terracotta-500 transition-colors shrink-0">
             <FileText className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-bold text-base tracking-tight text-espresso-900 group-hover:text-terracotta-600 transition-colors">
+              <span className="font-bold text-base tracking-tight text-espresso-900 group-hover:text-terracotta-600 transition-colors whitespace-nowrap">
                 INTERVIEW KIT
               </span>
-              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 border border-terracotta-200">
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-terracotta-100 text-terracotta-700 border border-terracotta-200 whitespace-nowrap">
                 원문 대조 엔진
               </span>
             </div>
@@ -29,7 +30,7 @@ export const Header: React.FC = () => {
               자소서·JD 원문 검증 기반 1분 실무 면접지 생성
             </p>
           </div>
-        </div>
+        </button>
 
         {/* Action Pills & Sample Switcher */}
         <div className="flex items-center space-x-2 sm:space-x-3">
