@@ -1,0 +1,8 @@
+{
+  "name": "afkathon23",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cd web_app/frontend && npm install && npm run build"
+  }
+}
