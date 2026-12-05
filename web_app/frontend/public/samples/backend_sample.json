@@ -1,0 +1,57 @@
+{
+  "request_id": "req_sample_be_20261205",
+  "session_snapshot_id": "snap_sample_be_002",
+  "is_sample": true,
+  "has_jd": true,
+  "candidate_name": "이서연",
+  "target_role": "백엔드 개발자 (Python / FastAPI)",
+  "cover_letter": "[지원자 기본 정보]\n이름: 이서연 (27세) / 전공: 컴퓨터공학 학사\n경력: 핀테크 B2B SaaS 스타트업 백엔드 개발자 2년 6개월\n\n[1. 핵심 기술 경험 — 트래픽 병목 개선]\n정산 대시보드 API의 월말 트래픽 급증 시 평균 응답 시간이 4.2초까지 지연되는 문제를 해결했습니다. PostgreSQL 실행 계획(EXPLAIN ANALYZE)을 분석해 복합 인덱스 누락과 N+1 쿼리를 찾아냈고, 쿼리 튜닝 및 Redis 캐싱(TTL 5분 + 이벤트 기반 무효화)을 도입해 P95 응답 시간을 320ms로 단축했습니다.\n\n[2. 결제·정산 데이터 정합성 확보]\n외부 PG사 웹훅 중복 호출로 인해 간헐적으로 정산 내역이 이중 반영되는 이슈가 있었습니다. 멱등성 키(Idempotency Key) 테이블과 DB 유니크 제약조건, 트랜잭션 격리 수준 점검을 통해 중복 처리를 원천 차단했고, 이후 8개월간 정산 오차 0건을 유지했습니다.\n\n[3. 협업 스타일 및 강점]\n장애 대응 시 감정보다 재현 조건과 로그/메트릭 기반으로 원인을 좁히는 편이며, Post-mortem 문서를 작성해 팀 내 재발 방지 체크리스트로 남깁니다. 주력 스택은 Python(FastAPI), PostgreSQL, Redis, Docker이며, 대규모 Kubernetes 멀티 클러스터 운영 경험은 아직 부족해 학습 중입니다.",
+  "jd": "[채용 공고: 백엔드 엔지니어 (경력 2~4년)]\n■ 주요 업무\n- 대규모 트래픽을 처리하는 결제/정산 및 핵심 API 서버 설계·개발\n- 데이터베이스 스키마 설계, 쿼리 최적화 및 장애 대응\n- 모니터링/로깅 체계 고도화 및 코드 리뷰 문화 기여\n\n■ 자격 요건\n- Python(FastAPI/Django) 또는 Java(Spring) 기반 백엔드 실무 경력 2년 이상\n- RDBMS(PostgreSQL/MySQL) 트랜잭션·인덱스 최적화 경험\n- 외부 API 연동 및 데이터 정합성 보장(멱등성 등) 경험\n\n■ 우대 사항\n- Kafka/SQS 등 메시지 큐 기반 비동기 아키텍처 구축 경험\n- Kubernetes 기반 배포 및 오토스케일링 운영 경험",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "P95 320ms 단축 과정에서 Redis 캐시 무효화(Invalidation) 실패 시 데이터 불일치(Stale Data) 문제는 어떻게 방지했나요?",
+      "jd_requirement": "데이터베이스 스키마 설계, 쿼리 최적화 및 장애 대응",
+      "source_quote": "쿼리 튜닝 및 Redis 캐싱(TTL 5분 + 이벤트 기반 무효화)을 도입해 P95 응답 시간을 320ms로 단축했습니다.",
+      "quote_verified": true,
+      "verification_point": "이벤트 발행 실패 시 보상 트랜잭션 또는 Fallback 캐시 갱신 전략이 있는지 검증."
+    },
+    {
+      "id": "q2",
+      "question": "PG사 웹훅 중복 수신 시 멱등성 키 검증과 비즈니스 로직 처리를 분리하기 위한 분산 락이나 DB 트랜잭션 격리 수준(Isolation Level)은 무엇을 채택했나요?",
+      "jd_requirement": "외부 API 연동 및 데이터 정합성 보장(멱등성 등) 경험",
+      "source_quote": "멱등성 키(Idempotency Key) 테이블과 DB 유니크 제약조건, 트랜잭션 격리 수준 점검을 통해 중복 처리를 원천 차단했고",
+      "quote_verified": true,
+      "verification_point": "Read Committed vs Repeatable Read 격리 수준 차이 및 동시성 충돌(Race Condition) 해결 깊이 확인."
+    },
+    {
+      "id": "q3",
+      "question": "PostgreSQL EXPLAIN ANALYZE 결과에서 Seq Scan을 Index Scan으로 전환할 때 생성한 복합 인덱스의 컬럼 순서 기준(카디널리티 등)은 무엇이었나요?",
+      "jd_requirement": "RDBMS(PostgreSQL/MySQL) 트랜잭션·인덱스 최적화 경험",
+      "source_quote": "PostgreSQL 실행 계획(EXPLAIN ANALYZE)을 분석해 복합 인덱스 누락과 N+1 쿼리를 찾아냈고",
+      "quote_verified": true,
+      "verification_point": "인덱스 기본 원리(B-Tree, Leftmost Prefix, 카디널리티 고려)를 실무에서 정확히 이해하고 적용했는지 검증."
+    },
+    {
+      "id": "q4",
+      "question": "FastAPI 비동기(async/await) 엔드포인트 구현 시 블로킹 I/O(DB 드라이버 등)로 인한 이벤트 루프 지연을 방지하기 위해 어떤 라이브러리와 풀링 설정을 사용했나요?",
+      "jd_requirement": "Python(FastAPI/Django) 기반 백엔드 실무 경력 2년 이상",
+      "source_quote": "주력 스택은 Python(FastAPI), PostgreSQL, Redis, Docker이며",
+      "quote_verified": true,
+      "verification_point": "Asyncpg 등 비동기 드라이버 활용 여부와 동기/비동기 혼용 시 발생할 수 있는 병목 해결 경험 확인."
+    },
+    {
+      "id": "q5",
+      "question": "자소서에서 쿠버네티스 대규모 멀티 클러스터 경험 부족을 언급하셨는데, 현재 Docker 기반 환경에서 컨테이너 오케스트레이션과 무중단 배포(Rolling/Blue-Green)는 어떻게 운영하셨나요?",
+      "jd_requirement": "Kubernetes 기반 배포 및 오토스케일링 운영 경험",
+      "source_quote": "대규모 Kubernetes 멀티 클러스터 운영 경험은 아직 부족해 학습 중입니다.",
+      "quote_verified": true,
+      "verification_point": "부족한 기술에 대한 솔직한 인정 이후 현재 인프라 환경(Docker Compose 등)의 배포/운영 한계를 극복한 대안 검증."
+    }
+  ],
+  "timings_ms": {
+    "parse_ms": 11,
+    "llm_ms": 1350,
+    "verify_ms": 3
+  }
+}
