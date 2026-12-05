@@ -1,0 +1,9 @@
+errors []
+PASS desktop selection and unverified quote suppression
+PASS followup and failure preserving selection (fixture)
+PASS clipboard fallback payload (mock clipboard)
+PASS real markdown download
+PASS mobile dialog, copy payload, real download and scroll restoration
+PASS Escape dismissal
+PASS fixture snapshot switch, reused ID, no stale question/followup, no JD
+PASS no browser runtime errors
