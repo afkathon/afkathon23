@@ -49,6 +49,12 @@ export const Header: React.FC = () => {
             >
               백엔드 이서연
             </button>
+            <button
+              onClick={() => loadSample("frontend")}
+              className="text-xs font-medium px-2.5 py-1 rounded-md text-espresso-800 bg-white hover:bg-terracotta-50 hover:text-terracotta-700 border border-paper-border transition-colors shadow-2xs"
+            >
+              FE 김태양
+            </button>
           </div>
 
           {sessionSnapshotId && (

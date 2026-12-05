@@ -2,8 +2,13 @@ import { AnalyzeResponseData, FollowUpResponseData, QuestionCardData } from "../
 
 const API_BASE = "";
 
-export async function fetchSampleData(sampleType: "pm" | "backend"): Promise<AnalyzeResponseData> {
-  const filename = sampleType === "pm" ? "pm_sample.json" : "backend_sample.json";
+export async function fetchSampleData(sampleType: "pm" | "backend" | "frontend"): Promise<AnalyzeResponseData> {
+  const filename =
+    sampleType === "pm"
+      ? "pm_sample.json"
+      : sampleType === "backend"
+      ? "backend_sample.json"
+      : "frontend_sample.json";
   const res = await fetch(`/samples/${filename}`);
   if (!res.ok) {
     throw new Error(`샘플 데이터를 불러올 수 없습니다 (${res.status})`);

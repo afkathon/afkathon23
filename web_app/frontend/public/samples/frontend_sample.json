@@ -1,151 +1,57 @@
 {
+  "request_id": "req_sample_fe_20261205",
+  "session_snapshot_id": "snap_sample_fe_001",
   "is_sample": true,
-  "role": "Frontend Engineer",
-  "applicant_name": "김태양",
   "has_jd": true,
-  "jd_raw": "## [채용 공고] 시니어 프런트엔드 엔지니어 (Frontend Engineer)\n\n### 주요 업무\n- Next.js 기반 대규모 글로벌 이커머스 웹 애플리케이션 아키텍처 설계 및 개발\n- Core Web Vitals(LCP, INP, CLS) 모니터링 및 성능 최적화\n- 대규모 데이터 시각화 및 무한 스크롤 가상화(Virtualization) 컴포넌트 개발\n\n### 자격 요건\n- React, Next.js, TypeScript 기반 상용 서비스 프런트엔드 개발 3년 이상\n- 브라우저 렌더링 파이프라인(Reflow/Repaint) 및 번들 최적화에 대한 깊은 이해\n- 상태 관리(Zustand, TanStack Query) 및 마이크로 프런트엔드 아키텍처 경험 우대",
-  "resume_raw": "# 김태양 | Frontend Engineer (4년차)\n\n## 기술 스택\n- Frontend: React 18, Next.js 14, TypeScript, TailwindCSS\n- State & Data: TanStack Query v5, Zustand, RxJS\n- Build & Test: Turborepo, Vite, Webpack, Jest, Playwright\n\n## 경력 사항\n\n### (주)글로벌커머스 | Senior Frontend Engineer (2021.05 ~ 현재)\n- 글로벌 쇼핑몰 웹 프론트엔드 전면 Next.js App Router 마이그레이션 주도\n- 이미지 반응형 최적화(next/image) 및 폰트 서브셋 사전 로드를 통해 LCP(Largest Contentful Paint) 3.8초에서 1.3초로 65% 개선\n- 10만 건 이상의 대용량 상품 카탈로그 페이지에 TanStack Virtual 기반 가상화 렌더링을 적용하여 DOM 노드 수 95% 감축 및 60fps 스크롤 성능 달성\n- Turborepo 기반 마이크로 프런트엔드 모노레포 구축으로 공통 디자인 시스템 컴포넌트 배포 사이클 주 1회에서 일 5회로 개선\n- 결제 위젯 SDK 개발 및 SSR 환경에서의 Hydration Mismatch 오류율 0% 달성",
+  "candidate_name": "김태양",
+  "target_role": "시니어 프런트엔드 엔지니어 (Frontend)",
+  "cover_letter": "# 김태양 | Frontend Engineer (4년차)\n\n## 기술 스택\n- Frontend: React 18, Next.js 14, TypeScript, TailwindCSS\n- State & Data: TanStack Query v5, Zustand, RxJS\n- Build & Test: Turborepo, Vite, Webpack, Jest, Playwright\n\n## 경력 사항\n\n### (주)글로벌커머스 | Senior Frontend Engineer (2021.05 ~ 현재)\n- 글로벌 쇼핑몰 웹 프론트엔드 전면 Next.js App Router 마이그레이션 주도\n- 이미지 반응형 최적화(next/image) 및 폰트 서브셋 사전 로드를 통해 LCP(Largest Contentful Paint) 3.8초에서 1.3초로 65% 개선\n- 10만 건 이상의 대용량 상품 카탈로그 페이지에 TanStack Virtual 기반 가상화 렌더링을 적용하여 DOM 노드 수 95% 감축 및 60fps 스크롤 성능 달성\n- Turborepo 기반 마이크로 프런트엔드 모노레포 구축으로 공통 디자인 시스템 컴포넌트 배포 사이클 주 1회에서 일 5회로 개선\n- 결제 위젯 SDK 개발 및 SSR 환경에서의 Hydration Mismatch 오류율 0% 달성",
+  "jd": "## [채용 공고] 시니어 프런트엔드 엔지니어 (Frontend Engineer)\n\n### 주요 업무\n- Next.js 기반 대규모 글로벌 이커머스 웹 애플리케이션 아키텍처 설계 및 개발\n- Core Web Vitals(LCP, INP, CLS) 모니터링 및 성능 최적화\n- 대규모 데이터 시각화 및 무한 스크롤 가상화(Virtualization) 컴포넌트 개발\n\n### 자격 요건\n- React, Next.js, TypeScript 기반 상용 서비스 프런트엔드 개발 3년 이상\n- 브라우저 렌더링 파이프라인(Reflow/Repaint) 및 번들 최적화에 대한 깊은 이해\n- 상태 관리(Zustand, TanStack Query) 및 마이크로 프런트엔드 아키텍처 경험 우대",
   "questions": [
     {
-      "id": 1,
-      "category": "웹 성능 최적화 (Web Vitals)",
+      "id": "q1",
       "question": "이력서에 '이미지 반응형 최적화(next/image) 및 폰트 서브셋 사전 로드를 통해 LCP(Largest Contentful Paint) 3.8초에서 1.3초로 65% 개선'하셨다고 기재하셨습니다. LCP 요소를 브라우저 DevTools의 어떤 지표로 식별하셨으며, 리소스 로딩 우선순위(fetchpriority='high')는 어떻게 제어하셨나요?",
+      "jd_requirement": "Core Web Vitals(LCP, INP, CLS) 모니터링 및 성능 최적화",
       "source_quote": "이미지 반응형 최적화(next/image) 및 폰트 서브셋 사전 로드를 통해 LCP(Largest Contentful Paint) 3.8초에서 1.3초로 65% 개선",
       "quote_verified": true,
-      "grounding_score": 1.0,
-      "confidence_level": "High",
-      "quote_offset": {
-        "start_char": 298,
-        "end_char": 395,
-        "line_number": 13
-      },
-      "intent": "프런트엔드 렌더링 성능 지표 측정 도구 활용 능력 및 브라우저 크리티컬 렌더링 패스(CRP) 최적화 실무 역량 검증",
-      "evaluation_criteria": [
-        "Core Web Vitals 지표 측정 및 병목 진단 능력",
-        "next/image priority 속성 및 preload/preconnect 활용 지식",
-        "서브셋 폰트 최적화(woff2, unicode-range) 이해도"
-      ],
-      "previous_reasoning": "LCP 65% 개선은 프런트엔드 성능 최적화의 대표적인 핵심 정량 지표로, 지원자의 브라우저 성능 튜닝 깊이를 직접 검증할 수 있습니다.",
-      "follow_up_hint": "신규 Core Web Vitals 지표인 INP(Interaction to Next Paint) 개선 경험 여부 질문",
-      "follow_up_thread": [
-        {
-          "depth": 1,
-          "question": "LCP 개선 과정에서 CDN 캐시 히트율(Cache Hit Ratio)과 이미지 압축 포맷(WebP/AVIF) 지원 여부는 어떻게 설정하셨습니까?",
-          "expected_answer_points": ["Cloudflare/CloudFront 캐싱 헤더 튜닝", "next.config.js에서 formats: ['image/avif', 'image/webp'] 설정"]
-        }
-      ]
+      "verification_point": "프런트엔드 렌더링 성능 지표 측정 도구 활용 능력 및 브라우저 크리티컬 렌더링 패스(CRP) 최적화 실무 역량 검증. next/image priority 속성 및 preload 활용 경험 확인."
     },
     {
-      "id": 2,
-      "category": "대용량 DOM 렌더링 및 가상화",
+      "id": "q2",
       "question": "'10만 건 이상의 대용량 상품 카탈로그 페이지에 TanStack Virtual 기반 가상화 렌더링을 적용하여 DOM 노드 수 95% 감축 및 60fps 스크롤 성능 달성' 성과가 있습니다. 동적 높이를 가진 카드 컴포넌트의 가상화 스크롤 시 발생하는 점프 현상(Layout Shift)을 어떻게 해결하셨나요?",
+      "jd_requirement": "대규모 데이터 시각화 및 무한 스크롤 가상화 컴포넌트 개발",
       "source_quote": "10만 건 이상의 대용량 상품 카탈로그 페이지에 TanStack Virtual 기반 가상화 렌더링을 적용하여 DOM 노드 수 95% 감축 및 60fps 스크롤 성능 달성",
       "quote_verified": true,
-      "grounding_score": 1.0,
-      "confidence_level": "High",
-      "quote_offset": {
-        "start_char": 398,
-        "end_char": 501,
-        "line_number": 14
-      },
-      "intent": "대용량 리스트 렌더링에서 발생하는 메모리 누수와 브라우저 레이아웃 시프트 방지 기술 역량 확인",
-      "evaluation_criteria": [
-        "가상화 렌더링 원리 및 Dynamic Size 측정 매커니즘 이해",
-        "ResizeObserver 활용 및 스크롤 인덱스 계산 최적화"
-      ],
-      "previous_reasoning": "대용량 목록 렌더링 최적화는 DOM 조작과 성능 트레이드오프를 가장 잘 보여주는 프런트엔드 핵심 주제입니다.",
-      "follow_up_hint": "스크롤 복원(Scroll Restoration) 처리를 어떻게 구현했는지 질문",
-      "follow_up_thread": [
-        {
-          "depth": 1,
-          "question": "가상화 리스트 내에서 사용자가 특정 상품을 클릭하고 상세 페이지에 갔다가 뒤로가기를 눌렀을 때, 이전 스크롤 위치를 복원한 방식을 설명해주세요.",
-          "expected_answer_points": ["sessionStorage 기반 스크롤 오프셋 저장", "initialOffset 옵션을 통한 가상 스크롤러 즉시 점프"]
-        }
-      ]
+      "verification_point": "대용량 리스트 렌더링에서 발생하는 메모리 누수와 브라우저 레이아웃 시프트 방지 기술 역량 확인. ResizeObserver 활용 및 dynamic item size 계산 매커니즘 확인."
     },
     {
-      "id": 3,
-      "category": "모노레포 및 마이크로 프런트엔드",
+      "id": "q3",
       "question": "'Turborepo 기반 마이크로 프런트엔드 모노레포 구축으로 공통 디자인 시스템 컴포넌트 배포 사이클 주 1회에서 일 5회로 개선'하셨다고 했습니다. 패키지 간 의존성 관리 및 원격 캐싱(Remote Caching)을 어떻게 활용하여 CI 빌드 시간을 단축하셨습니까?",
+      "jd_requirement": "마이크로 프런트엔드 아키텍처 및 디자인 시스템 컴포넌트 개발",
       "source_quote": "Turborepo 기반 마이크로 프런트엔드 모노레포 구축으로 공통 디자인 시스템 컴포넌트 배포 사이클 주 1회에서 일 5회로 개선",
       "quote_verified": true,
-      "grounding_score": 1.0,
-      "confidence_level": "High",
-      "quote_offset": {
-        "start_char": 504,
-        "end_char": 594,
-        "line_number": 15
-      },
-      "intent": "대규모 프로젝트의 모노레포 아키텍처 설계 및 개발 생산성 향상 파이프라인 구축 역량 검증",
-      "evaluation_criteria": [
-        "Turborepo 파이프라인 캐싱 및 의존성 그래프 이해",
-        "디자인 시스템 버전 관리 및 시맨틱 버저닝(Changesets) 자동화 경험"
-      ],
-      "previous_reasoning": "JD의 우대 사항인 모노레포/마이크로 프런트엔드 역량과 직접 매칭되는 항목입니다.",
-      "follow_up_hint": "패키지 간 순환 참조(Circular Dependency) 방지 린트 룰 설정 질문",
-      "follow_up_thread": [
-        {
-          "depth": 1,
-          "question": "서로 다른 앱 간 공통 UI 라이브러리를 번들 없이 트랜스파일(Transpile Packages)할 때 발생한 스타일 충돌이나 번들 중복 문제는 어떻게 해결하셨나요?",
-          "expected_answer_points": ["TailwindCSS 프리셋 공유 및 CSS 모듈 분리", "peerDependencies 명시를 통한 React 중복 로드 차단"]
-        }
-      ]
+      "verification_point": "대규모 프로젝트의 모노레포 아키텍처 설계 및 개발 생산성 향상 파이프라인 구축 역량 검증. 디자인 시스템 버전 관리 및 Changesets 자동화 경험 확인."
     },
     {
-      "id": 4,
-      "category": "Next.js SSR & 하이드레이션 안정성",
+      "id": "q4",
       "question": "'결제 위젯 SDK 개발 및 SSR 환경에서의 Hydration Mismatch 오류율 0% 달성'을 명시하셨습니다. 서버와 클라이언트 간 렌더링 불일치를 방지하기 위해 dynamic import(ssr: false) 외에 구조적으로 어떤 방어 설계를 적용하셨나요?",
+      "jd_requirement": "React, Next.js, TypeScript 기반 상용 서비스 프런트엔드 개발",
       "source_quote": "결제 위젯 SDK 개발 및 SSR 환경에서의 Hydration Mismatch 오류율 0% 달성",
       "quote_verified": true,
-      "grounding_score": 1.0,
-      "confidence_level": "High",
-      "quote_offset": {
-        "start_char": 597,
-        "end_char": 662,
-        "line_number": 16
-      },
-      "intent": "Next.js의 서버/클라이언트 컴포넌트 경계에 대한 깊은 이해와 런타임 오류 방어 설계 역량 검증",
-      "evaluation_criteria": [
-        "React Hydration 메커니즘 및 불일치 원인(Window 객체, 날짜 포맷 등) 파악",
-        "Two-pass 렌더링 패턴 및 useEffect 마운트 감지 훅 설계"
-      ],
-      "previous_reasoning": "SSR 환경에서 결제 SDK 연동은 하이드레이션 에러가 가장 빈번히 일어나는 지점이며, 실무 디버깅 역량을 확인하기에 최적입니다.",
-      "follow_up_hint": "클라이언트 사이드에서만 실행되어야 하는 서드파티 스크립트 로드 관리 전략 질문",
-      "follow_up_thread": [
-        {
-          "depth": 1,
-          "question": "next/script 컴포넌트의 strategy 옵션(afterInteractive, lazyOnload 등)을 결제 모듈에 맞추어 어떻게 튜닝하셨나요?",
-          "expected_answer_points": ["afterInteractive 전략을 통한 핵심 렌더링 블로킹 방지", "스크립트 로드 완료 후 onLoad 콜백 기반 안전한 인스턴스화"]
-        }
-      ]
+      "verification_point": "Next.js의 서버/클라이언트 컴포넌트 경계에 대한 깊은 이해와 런타임 오류 방어 설계 역량 검증. Two-pass 렌더링 패턴 및 useEffect 마운트 감지 훅 설계 확인."
     },
     {
-      "id": 5,
-      "category": "최신 아키텍처 전환 및 기술 리더십",
+      "id": "q5",
       "question": "JD에서 언급된 글로벌 웹 아키텍처 관점에서, 기존 Pages Router에서 Next.js App Router로 마이그레이션할 때 Server Actions 도입이나 캐싱 레이어(fetch cache, revalidate) 전환에서 겪은 가장 큰 기술적 도전은 무엇이었습니까?",
+      "jd_requirement": "Next.js 기반 대규모 글로벌 이커머스 웹 애플리케이션 아키텍처 설계",
       "source_quote": "글로벌 쇼핑몰 웹 프론트엔드 전면 Next.js App Router 마이그레이션 주도",
       "quote_verified": true,
-      "grounding_score": 1.0,
-      "confidence_level": "High",
-      "quote_offset": {
-        "start_char": 236,
-        "end_char": 295,
-        "line_number": 12
-      },
-      "intent": "최신 웹 기술 스택의 대규모 마이그레이션 수행 능력과 데이터 페칭/캐싱 아키텍처 전환 경험 검증",
-      "evaluation_criteria": [
-        "App Router의 중첩 레이아웃(Nested Layouts) 및 스트리밍(Suspense) 활용",
-        "Data Cache vs Full Route Cache 등 Next.js 캐싱 라이프사이클 숙지"
-      ],
-      "previous_reasoning": "전면 마이그레이션을 주도한 경험을 통해 기술 도입 리스크 관리와 신규 패러다임 적응력을 검증합니다.",
-      "follow_up_hint": "점진적 마이그레이션(Incremental Migration)을 위한 리버스 프록시 라우팅 구성 방식 질문",
-      "follow_up_thread": [
-        {
-          "depth": 1,
-          "question": "기존 페이지들과 신규 App Router 페이지를 단계적으로 릴리즈하기 위해 라우트 재작성(rewrites)을 어떻게 구성하셨나요?",
-          "expected_answer_points": ["next.config.js 내 rewrites() 설정", "경로별 CDN 트래픽 스플릿"]
-        }
-      ]
+      "verification_point": "최신 웹 기술 스택의 대규모 마이그레이션 수행 능력과 데이터 페칭/캐싱 아키텍처 전환 경험 검증. App Router 중첩 레이아웃 및 Suspense 스트리밍 숙지 여부 확인."
     }
-  ]
+  ],
+  "timings_ms": {
+    "parse_ms": 3,
+    "llm_ms": 120,
+    "verify_ms": 4
+  }
 }

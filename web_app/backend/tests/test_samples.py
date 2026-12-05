@@ -11,8 +11,9 @@ def test_samples_are_valid_and_grounded():
     sample_dir = Path(__file__).resolve().parent.parent.parent / "frontend" / "public" / "samples"
     pm_file = sample_dir / "pm_sample.json"
     be_file = sample_dir / "backend_sample.json"
+    fe_file = sample_dir / "frontend_sample.json"
 
-    for file_path in (pm_file, be_file):
+    for file_path in (pm_file, be_file, fe_file):
         assert file_path.exists(), f"Sample file missing: {file_path}"
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)

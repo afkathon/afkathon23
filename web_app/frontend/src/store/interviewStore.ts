@@ -32,7 +32,7 @@ interface InterviewState {
   setMobileSheetOpen: (open: boolean) => void;
 
   // 액션
-  loadSample: (type: "pm" | "backend") => Promise<void>;
+  loadSample: (type: "pm" | "backend" | "frontend") => Promise<void>;
   analyze: (params: {
     file?: File | null;
     coverLetterText?: string;
@@ -66,7 +66,7 @@ export const useInterviewStore = create<InterviewState>((set, get) => ({
 
   setMobileSheetOpen: (open) => set({ isMobileSheetOpen: open }),
 
-  loadSample: async (type: "pm" | "backend") => {
+  loadSample: async (type: "pm" | "backend" | "frontend") => {
     set({ isLoading: true, loadingStep: "샘플 데이터 로딩 중...", errorMessage: null });
     try {
       const data = await fetchSampleData(type);

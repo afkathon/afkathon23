@@ -43,9 +43,17 @@ export const Hero: React.FC = () => {
         <button
           onClick={() => loadSample("backend")}
           disabled={isLoading}
-          className="group flex items-center space-x-2 px-5 py-3 rounded-xl bg-white hover:bg-paper-muted text-espresso-900 text-sm font-semibold border border-paper-borderStrong shadow-2xs transition-all disabled:opacity-50"
+          className="group flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-paper-muted text-espresso-900 text-sm font-semibold border border-paper-borderStrong shadow-2xs transition-all disabled:opacity-50"
         >
-          <span>백엔드 개발자 이서연 샘플 보기</span>
+          <span>백엔드 이서연 샘플</span>
+        </button>
+
+        <button
+          onClick={() => loadSample("frontend")}
+          disabled={isLoading}
+          className="group flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-paper-muted text-espresso-900 text-sm font-semibold border border-paper-borderStrong shadow-2xs transition-all disabled:opacity-50"
+        >
+          <span>FE 김태양 샘플</span>
         </button>
       </div>
 
