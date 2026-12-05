@@ -1,1 +1,11 @@
 Devfest_AFK_Antigravity_Ralph_Guide/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+node_modules/
+.env
+
