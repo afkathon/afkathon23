@@ -4,23 +4,47 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: "#eef2ff",
-          100: "#e0e7ff",
-          500: "#6366f1",
-          600: "#4f46e5",
-          700: "#4338ca",
+        espresso: {
+          950: "#1A0E08",
+          900: "#2A1810",
+          800: "#4A291A",
+          700: "#6D3B07", // image swatch 4
+          600: "#824609",
         },
-        ground: {
-          50: "#ecfdf5",
-          100: "#d1fae5",
-          500: "#10b981",
-          600: "#059669",
-        }
+        terracotta: {
+          50: "#FDF8F3",
+          100: "#FAEFE4",
+          200: "#F5DCC4",
+          400: "#DE904A",
+          500: "#D47E30", // image swatch 2
+          600: "#BC6B22",
+          700: "#9E5415",
+        },
+        chestnut: {
+          50: "#F9F7F5",
+          100: "#F1EBE6",
+          200: "#DFD2C7",
+          300: "#C6B2A2",
+          400: "#8E694D",
+          500: "#6F4E37", // image swatch 1
+          600: "#5B3F2C",
+        },
+        beige: {
+          50: "#FCFAF6",
+          100: "#F8F6F0",
+          200: "#F5F5DC", // image swatch 3
+          300: "#EBE8CC",
+        },
+        paper: {
+          canvas: "#F8F6F1",
+          card: "#FFFFFF",
+          muted: "#F2ECE3",
+          border: "#E4DCD3",
+          borderStrong: "#CEBFB2",
+        },
       },
       fontFamily: {
         sans: [
@@ -31,20 +55,6 @@ export default {
           "Roboto",
           "sans-serif",
         ],
-      },
-      animation: {
-        "fade-in": "fadeIn 0.3s ease-out forwards",
-        "pulse-subtle": "pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-      },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0", transform: "translateY(6px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        pulseSubtle: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.7" },
-        },
       },
     },
   },

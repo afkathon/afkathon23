@@ -14,48 +14,48 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({ isOpen, onClose })
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div onClick={onClose} className="fixed inset-0 bg-black/80 backdrop-blur-sm" />
+      <div onClick={onClose} className="fixed inset-0 bg-espresso-950/40 backdrop-blur-2xs transition-opacity" />
 
-      <div className="relative z-10 w-full max-w-4xl max-h-[85vh] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+      <div className="relative z-10 w-full max-w-4xl max-h-[85vh] bg-white border border-paper-border rounded-2xl shadow-xl flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+        <div className="px-6 py-4 border-b border-paper-border flex items-center justify-between bg-paper-canvas">
           <div>
-            <h3 className="font-bold text-white text-base">
+            <h3 className="font-bold text-espresso-950 text-base">
               지원자 원문 서류 · {candidateName} ({targetRole})
             </h3>
-            <p className="text-xs text-slate-400">
-              AI 모델에 전달된 자소서 및 채용 공고 원본 텍스트입니다.
+            <p className="text-xs text-chestnut-500">
+              분석 모델에 전달된 자소서 및 채용 공고 원본 텍스트입니다.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-chestnut-400 hover:text-espresso-900 hover:bg-paper-muted transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body (2 columns: Cover Letter & JD) */}
-        <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/60">
+        <div className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
           {/* Cover Letter */}
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4">
-            <h4 className="font-semibold text-xs text-indigo-400 flex items-center space-x-1.5 mb-3">
-              <FileText className="w-4 h-4" />
+          <div className="rounded-xl bg-beige-50/60 border border-beige-200 p-4">
+            <h4 className="font-semibold text-xs text-espresso-900 flex items-center space-x-1.5 mb-3">
+              <FileText className="w-4 h-4 text-terracotta-600" />
               <span>자소서 원문</span>
             </h4>
-            <div className="text-xs text-slate-300 leading-relaxed font-mono whitespace-pre-wrap max-h-[500px] overflow-y-auto pr-2">
+            <div className="text-xs text-espresso-900 leading-relaxed font-mono whitespace-pre-wrap max-h-[500px] overflow-y-auto pr-2">
               {coverLetter || "(자소서 원문 없음)"}
             </div>
           </div>
 
           {/* JD */}
-          <div className="rounded-xl bg-slate-950 border border-slate-800 p-4">
-            <h4 className="font-semibold text-xs text-emerald-400 flex items-center space-x-1.5 mb-3">
-              <Briefcase className="w-4 h-4" />
+          <div className="rounded-xl bg-beige-50/60 border border-beige-200 p-4">
+            <h4 className="font-semibold text-xs text-espresso-900 flex items-center space-x-1.5 mb-3">
+              <Briefcase className="w-4 h-4 text-chestnut-500" />
               <span>채용 공고 (JD)</span>
             </h4>
-            <div className="text-xs text-slate-300 leading-relaxed font-mono whitespace-pre-wrap max-h-[500px] overflow-y-auto pr-2">
+            <div className="text-xs text-espresso-900 leading-relaxed font-mono whitespace-pre-wrap max-h-[500px] overflow-y-auto pr-2">
               {jd || "(채용 공고 미입력)"}
             </div>
           </div>

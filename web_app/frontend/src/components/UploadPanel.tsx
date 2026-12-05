@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Upload, Briefcase, Key, AlertCircle, Loader2, Sparkles, Check } from "lucide-react";
+import { Upload, Briefcase, Key, AlertCircle, Loader2, Check, FileText } from "lucide-react";
 import { useInterviewStore } from "../store/interviewStore";
 
 export const UploadPanel: React.FC = () => {
@@ -45,24 +45,24 @@ export const UploadPanel: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto rounded-2xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-xl backdrop-blur-sm">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
-        <div className="flex items-center space-x-2">
-          <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
-            <Sparkles className="w-4 h-4" />
+    <div className="w-full max-w-3xl mx-auto rounded-2xl bg-white border border-paper-border p-6 sm:p-8 shadow-xs">
+      <div className="flex items-center justify-between border-b border-paper-border pb-4 mb-6">
+        <div className="flex items-center space-x-2.5">
+          <div className="p-2 rounded-lg bg-terracotta-50 text-terracotta-600 border border-terracotta-100">
+            <FileText className="w-4 h-4" />
           </div>
-          <h2 className="font-bold text-base text-white">내 자료로 면접 질문 추출하기</h2>
+          <h2 className="font-bold text-base text-espresso-950">내 서류로 면접 질문 추출하기</h2>
         </div>
 
         {/* Input Mode Tabs */}
-        <div className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
+        <div className="flex items-center bg-paper-muted p-1 rounded-lg border border-paper-border text-xs font-medium">
           <button
             type="button"
             onClick={() => setInputMode("file")}
-            className={`px-3 py-1 rounded-md font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md transition-all ${
               inputMode === "file"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
+                : "text-chestnut-500 hover:text-espresso-900"
             }`}
           >
             파일 업로드
@@ -70,10 +70,10 @@ export const UploadPanel: React.FC = () => {
           <button
             type="button"
             onClick={() => setInputMode("text")}
-            className={`px-3 py-1 rounded-md font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md transition-all ${
               inputMode === "text"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
+                : "text-chestnut-500 hover:text-espresso-900"
             }`}
           >
             직접 붙여넣기
@@ -82,26 +82,26 @@ export const UploadPanel: React.FC = () => {
       </div>
 
       {errorMessage && (
-        <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-sm flex items-start space-x-2">
-          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-400" />
+        <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start space-x-2">
+          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-600" />
           <span>{errorMessage}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         {/* Cover Letter Input */}
         {inputMode === "file" ? (
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              서류 합격 자소서 파일 <span className="text-emerald-400">*</span>
+            <label className="block text-xs font-semibold text-espresso-900 mb-1.5">
+              서류 합격 자소서 파일 <span className="text-terracotta-500">*</span>
             </label>
             <div
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
-              className={`border-2 border-dashed rounded-xl p-6 text-center transition-all ${
+              className={`border-2 border-dashed rounded-xl p-7 text-center transition-all ${
                 file
-                  ? "border-emerald-500/40 bg-emerald-500/5"
-                  : "border-slate-700/80 hover:border-indigo-500/50 bg-slate-950/50"
+                  ? "border-terracotta-400 bg-terracotta-50/40"
+                  : "border-chestnut-200 hover:border-terracotta-400 bg-beige-50/50"
               }`}
             >
               <input
@@ -114,25 +114,25 @@ export const UploadPanel: React.FC = () => {
               <label htmlFor="file-upload" className="cursor-pointer block">
                 {file ? (
                   <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 mb-2">
-                      <Check className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-full bg-terracotta-100 flex items-center justify-center text-terracotta-600 mb-2">
+                      <Check className="w-5 h-5 stroke-[2.5]" />
                     </div>
-                    <span className="text-sm font-semibold text-emerald-300">
+                    <span className="text-sm font-semibold text-espresso-900">
                       {file.name}
                     </span>
-                    <span className="text-xs text-slate-400 mt-1">
+                    <span className="text-xs text-chestnut-500 mt-1">
                       {(file.size / 1024).toFixed(1)} KB · 클릭하여 다른 파일 선택
                     </span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-2">
+                    <div className="w-10 h-10 rounded-full bg-paper-muted flex items-center justify-center text-chestnut-500 mb-2">
                       <Upload className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-slate-200">
+                    <span className="text-sm font-medium text-espresso-900">
                       자소서 파일(PDF, TXT, MD)을 드래그하거나 클릭하여 업로드
                     </span>
-                    <span className="text-xs text-slate-500 mt-1">
+                    <span className="text-xs text-chestnut-400 mt-1">
                       최대 10MB 지원 · 텍스트가 추출 가능한 문서
                     </span>
                   </div>
@@ -142,15 +142,15 @@ export const UploadPanel: React.FC = () => {
           </div>
         ) : (
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-              자소서 원문 붙여넣기 <span className="text-emerald-400">*</span>
+            <label className="block text-xs font-semibold text-espresso-900 mb-1.5">
+              자소서 원문 붙여넣기 <span className="text-terracotta-500">*</span>
             </label>
             <textarea
               rows={5}
               value={coverLetterText}
               onChange={(e) => setCoverLetterText(e.target.value)}
               placeholder="서류 합격 자소서 원문을 여기에 붙여넣으세요..."
-              className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="w-full rounded-xl bg-white border border-paper-border px-3.5 py-2.5 text-sm text-espresso-950 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
             />
           </div>
         )}
@@ -158,15 +158,15 @@ export const UploadPanel: React.FC = () => {
         {/* Job Description (JD) Input */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-indigo-400" />
+            <label className="text-xs font-semibold text-espresso-900 flex items-center space-x-1.5">
+              <Briefcase className="w-3.5 h-3.5 text-chestnut-500" />
               <span>채용 공고 (JD)</span>
-              <span className="text-slate-500 font-normal">(선택 — 미입력 시 자소서 역량 위주로 질문 생성)</span>
+              <span className="text-chestnut-400 font-normal">(선택 — 미입력 시 자소서 역량 위주로 도출)</span>
             </label>
             <button
               type="button"
               onClick={() => setIsJdExpanded(!isJdExpanded)}
-              className="text-xs text-slate-400 hover:text-slate-200 underline"
+              className="text-xs text-chestnut-500 hover:text-espresso-900 underline"
             >
               {isJdExpanded ? "접기" : "펼치기"}
             </button>
@@ -178,7 +178,7 @@ export const UploadPanel: React.FC = () => {
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
               placeholder="채용 공고의 담당 업무, 자격 요건, 우대 사항을 붙여넣으시면 질문이 각 요건에 맞춤 매핑됩니다."
-              className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              className="w-full rounded-xl bg-white border border-paper-border px-3.5 py-2.5 text-sm text-espresso-950 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
             />
           )}
         </div>
@@ -186,8 +186,8 @@ export const UploadPanel: React.FC = () => {
         {/* Optional Custom Gemini API Key */}
         <div className="pt-1">
           <details className="group">
-            <summary className="text-xs text-slate-500 hover:text-slate-400 cursor-pointer flex items-center space-x-1">
-              <Key className="w-3 h-3 text-slate-500" />
+            <summary className="text-xs text-chestnut-400 hover:text-chestnut-600 cursor-pointer flex items-center space-x-1">
+              <Key className="w-3 h-3 text-chestnut-400" />
               <span>자체 Gemini API 키 직접 입력 (선택)</span>
             </summary>
             <div className="mt-2">
@@ -196,22 +196,22 @@ export const UploadPanel: React.FC = () => {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="AI Studio에서 발급받은 Gemini API 키 (미입력 시 서버 기본 키 사용)"
-                className="w-full rounded-lg bg-slate-950 border border-slate-800 px-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-indigo-500"
+                className="w-full rounded-lg bg-white border border-paper-border px-3 py-1.5 text-xs text-espresso-900 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500"
               />
             </div>
           </details>
         </div>
 
         {/* Privacy notice banner */}
-        <div className="text-[11px] text-slate-500 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/80">
-          🔒 <strong className="text-slate-400">안내:</strong> 업로드하신 문서는 면접 질문 생성 및 원문 인용 검증을 위해 외부 AI 모델(Google Gemini)로 전송되며, 영구 보관되지 않습니다.
+        <div className="text-[11px] text-chestnut-500 bg-paper-muted p-3 rounded-lg border border-paper-border">
+          🔒 <strong className="text-espresso-800">안내:</strong> 업로드하신 문서는 면접 질문 도출 및 원문 대조를 위해 외부 AI 모델(Google Gemini)로 전송되며, 영구 보관되지 않습니다.
         </div>
 
         {/* Submit Button */}
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-emerald-500 hover:from-indigo-500 hover:to-emerald-400 text-white font-semibold text-sm shadow-lg shadow-indigo-600/20 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 flex items-center justify-center space-x-2"
+          className="w-full py-3.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 active:bg-terracotta-700 text-white font-semibold text-sm shadow-xs transition-all disabled:opacity-50 flex items-center justify-center space-x-2"
         >
           {isLoading ? (
             <>
@@ -219,10 +219,7 @@ export const UploadPanel: React.FC = () => {
               <span>{loadingStep || "처리 중..."}</span>
             </>
           ) : (
-            <>
-              <Sparkles className="w-4 h-4 text-emerald-300" />
-              <span>면접 질문 후보 생성 & 원문 대조 시작</span>
-            </>
+            <span>면접 질문 후보 도출 & 원문 대조 시작</span>
           )}
         </button>
       </form>
