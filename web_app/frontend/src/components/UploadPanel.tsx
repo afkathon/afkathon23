@@ -47,17 +47,19 @@ export const UploadPanel: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto rounded-2xl bg-white border border-paper-border p-6 sm:p-8 shadow-xs">
-      <div className="flex items-center justify-between border-b border-paper-border pb-4 mb-6">
+    <div className="w-full max-w-3xl mx-auto rounded-2xl bg-white dark:bg-darkpaper-card border border-paper-border dark:border-darkpaper-border p-6 sm:p-8 shadow-xs transition-colors">
+      <div className="flex items-center justify-between border-b border-paper-border dark:border-darkpaper-border pb-4 mb-6">
         <div className="flex items-center space-x-2.5">
-          <div className="p-2 rounded-lg bg-terracotta-50 text-terracotta-600 border border-terracotta-100">
+          <div className="p-2 rounded-lg bg-terracotta-50 dark:bg-terracotta-500/15 text-terracotta-600 dark:text-terracotta-400 border border-terracotta-100 dark:border-terracotta-500/25">
             <FileText className="w-4 h-4" />
           </div>
-          <h2 className="font-bold text-base text-espresso-950">내 서류로 면접 질문 추출하기</h2>
+          <h2 className="font-bold text-base text-espresso-950 dark:text-darkpaper-text">
+            내 서류로 면접 질문 추출하기
+          </h2>
         </div>
 
         {/* Input Mode Tabs */}
-        <div className="flex items-center bg-paper-muted p-1 rounded-lg border border-paper-border text-xs font-medium shrink-0">
+        <div className="flex items-center bg-paper-muted dark:bg-darkpaper-muted p-1 rounded-lg border border-paper-border dark:border-darkpaper-border text-xs font-medium shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -66,8 +68,8 @@ export const UploadPanel: React.FC = () => {
             }}
             className={`px-3 py-1.5 rounded-md transition-all whitespace-nowrap ${
               inputMode === "text"
-                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
-                : "text-chestnut-500 hover:text-espresso-900"
+                ? "bg-white dark:bg-darkpaper-card text-espresso-900 dark:text-darkpaper-text shadow-2xs font-semibold"
+                : "text-chestnut-500 dark:text-darkpaper-dim hover:text-espresso-900 dark:hover:text-darkpaper-text"
             }`}
           >
             직접 붙여넣기
@@ -80,8 +82,8 @@ export const UploadPanel: React.FC = () => {
             }}
             className={`px-3 py-1.5 rounded-md transition-all whitespace-nowrap ${
               inputMode === "file"
-                ? "bg-white text-espresso-900 shadow-2xs font-semibold"
-                : "text-chestnut-500 hover:text-espresso-900"
+                ? "bg-white dark:bg-darkpaper-card text-espresso-900 dark:text-darkpaper-text shadow-2xs font-semibold"
+                : "text-chestnut-500 dark:text-darkpaper-dim hover:text-espresso-900 dark:hover:text-darkpaper-text"
             }`}
           >
             파일 업로드
@@ -90,8 +92,8 @@ export const UploadPanel: React.FC = () => {
       </div>
 
       {(validationError || errorMessage) && (
-        <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start space-x-2">
-          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-600" />
+        <div className="mb-5 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-sm flex items-start space-x-2">
+          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-red-600 dark:text-red-400" />
           <span>{validationError || errorMessage}</span>
         </div>
       )}
@@ -100,7 +102,7 @@ export const UploadPanel: React.FC = () => {
         {/* Cover Letter Input */}
         {inputMode === "file" ? (
           <div>
-            <label className="block text-xs font-semibold text-espresso-900 mb-1.5">
+            <label className="block text-xs font-semibold text-espresso-900 dark:text-darkpaper-text mb-1.5">
               서류 합격 자소서 파일 <span className="text-terracotta-500">*</span>
             </label>
             <div
@@ -108,8 +110,8 @@ export const UploadPanel: React.FC = () => {
               onDrop={handleDrop}
               className={`border-2 border-dashed rounded-xl p-7 text-center transition-all ${
                 file
-                  ? "border-terracotta-400 bg-terracotta-50/40"
-                  : "border-chestnut-200 hover:border-terracotta-400 bg-beige-50/50"
+                  ? "border-terracotta-400 bg-terracotta-50/40 dark:bg-terracotta-500/10"
+                  : "border-chestnut-200 dark:border-darkpaper-borderStrong hover:border-terracotta-400 bg-beige-50/50 dark:bg-darkpaper-canvas/60"
               }`}
             >
               <input
@@ -122,25 +124,25 @@ export const UploadPanel: React.FC = () => {
               <label htmlFor="file-upload" className="cursor-pointer block">
                 {file ? (
                   <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-terracotta-100 flex items-center justify-center text-terracotta-600 mb-2">
+                    <div className="w-10 h-10 rounded-full bg-terracotta-100 dark:bg-terracotta-500/20 flex items-center justify-center text-terracotta-600 dark:text-terracotta-400 mb-2">
                       <Check className="w-5 h-5 stroke-[2.5]" />
                     </div>
-                    <span className="text-sm font-semibold text-espresso-900">
+                    <span className="text-sm font-semibold text-espresso-900 dark:text-darkpaper-text">
                       {file.name}
                     </span>
-                    <span className="text-xs text-chestnut-500 mt-1">
+                    <span className="text-xs text-chestnut-500 dark:text-darkpaper-dim mt-1">
                       {(file.size / 1024).toFixed(1)} KB · 클릭하여 다른 파일 선택
                     </span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-paper-muted flex items-center justify-center text-chestnut-500 mb-2">
+                    <div className="w-10 h-10 rounded-full bg-paper-muted dark:bg-darkpaper-muted flex items-center justify-center text-chestnut-500 dark:text-darkpaper-dim mb-2">
                       <Upload className="w-5 h-5" />
                     </div>
-                    <span className="text-sm font-medium text-espresso-900">
+                    <span className="text-sm font-medium text-espresso-900 dark:text-darkpaper-text">
                       자소서 파일(PDF, TXT, MD)을 드래그하거나 클릭하여 업로드
                     </span>
-                    <span className="text-xs text-chestnut-400 mt-1">
+                    <span className="text-xs text-chestnut-400 dark:text-darkpaper-dim mt-1">
                       최대 10MB 지원 · 텍스트가 추출 가능한 문서
                     </span>
                   </div>
@@ -150,7 +152,7 @@ export const UploadPanel: React.FC = () => {
           </div>
         ) : (
           <div>
-            <label className="block text-xs font-semibold text-espresso-900 mb-1.5">
+            <label className="block text-xs font-semibold text-espresso-900 dark:text-darkpaper-text mb-1.5">
               자소서 원문 붙여넣기 <span className="text-terracotta-500">*</span>
             </label>
             <textarea
@@ -158,7 +160,7 @@ export const UploadPanel: React.FC = () => {
               value={coverLetterText}
               onChange={(e) => setCoverLetterText(e.target.value)}
               placeholder="서류 합격 자소서 원문을 여기에 붙여넣으세요..."
-              className="w-full rounded-xl bg-white border border-paper-border px-3.5 py-2.5 text-sm text-espresso-950 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
+              className="w-full rounded-xl bg-white dark:bg-darkpaper-canvas border border-paper-border dark:border-darkpaper-border px-3.5 py-2.5 text-sm text-espresso-950 dark:text-darkpaper-text placeholder:text-chestnut-300 dark:placeholder:text-darkpaper-dim/60 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
             />
           </div>
         )}
@@ -166,15 +168,17 @@ export const UploadPanel: React.FC = () => {
         {/* Job Description (JD) Input */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
-            <label className="text-xs font-semibold text-espresso-900 flex items-center space-x-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-chestnut-500" />
+            <label className="text-xs font-semibold text-espresso-900 dark:text-darkpaper-text flex items-center space-x-1.5">
+              <Briefcase className="w-3.5 h-3.5 text-chestnut-500 dark:text-darkpaper-dim" />
               <span>채용 공고 (JD)</span>
-              <span className="text-chestnut-400 font-normal">(선택 — 미입력 시 자소서 역량 위주로 도출)</span>
+              <span className="text-chestnut-400 dark:text-darkpaper-dim font-normal">
+                (선택 — 미입력 시 자소서 역량 위주로 도출)
+              </span>
             </label>
             <button
               type="button"
               onClick={() => setIsJdExpanded(!isJdExpanded)}
-              className="text-xs text-chestnut-500 hover:text-espresso-900 underline"
+              className="text-xs text-chestnut-500 dark:text-darkpaper-dim hover:text-espresso-900 dark:hover:text-darkpaper-text underline"
             >
               {isJdExpanded ? "접기" : "펼치기"}
             </button>
@@ -186,7 +190,7 @@ export const UploadPanel: React.FC = () => {
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
               placeholder="채용 공고의 담당 업무, 자격 요건, 우대 사항을 붙여넣으시면 질문이 각 요건에 맞춤 매핑됩니다."
-              className="w-full rounded-xl bg-white border border-paper-border px-3.5 py-2.5 text-sm text-espresso-950 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
+              className="w-full rounded-xl bg-white dark:bg-darkpaper-canvas border border-paper-border dark:border-darkpaper-border px-3.5 py-2.5 text-sm text-espresso-950 dark:text-darkpaper-text placeholder:text-chestnut-300 dark:placeholder:text-darkpaper-dim/60 focus:outline-hidden focus:border-terracotta-500 focus:ring-1 focus:ring-terracotta-500"
             />
           )}
         </div>
@@ -194,8 +198,8 @@ export const UploadPanel: React.FC = () => {
         {/* Optional Custom Gemini API Key */}
         <div className="pt-1">
           <details className="group">
-            <summary className="text-xs text-chestnut-400 hover:text-chestnut-600 cursor-pointer flex items-center space-x-1">
-              <Key className="w-3 h-3 text-chestnut-400" />
+            <summary className="text-xs text-chestnut-400 dark:text-darkpaper-dim hover:text-chestnut-600 dark:hover:text-darkpaper-subtext cursor-pointer flex items-center space-x-1">
+              <Key className="w-3 h-3 text-chestnut-400 dark:text-darkpaper-dim" />
               <span>자체 Gemini API 키 직접 입력 (선택)</span>
             </summary>
             <div className="mt-2">
@@ -204,15 +208,15 @@ export const UploadPanel: React.FC = () => {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="AI Studio에서 발급받은 Gemini API 키 (미입력 시 서버 기본 키 사용)"
-                className="w-full rounded-lg bg-white border border-paper-border px-3 py-1.5 text-xs text-espresso-900 placeholder:text-chestnut-300 focus:outline-hidden focus:border-terracotta-500"
+                className="w-full rounded-lg bg-white dark:bg-darkpaper-canvas border border-paper-border dark:border-darkpaper-border px-3 py-1.5 text-xs text-espresso-900 dark:text-darkpaper-text placeholder:text-chestnut-300 dark:placeholder:text-darkpaper-dim/60 focus:outline-hidden focus:border-terracotta-500"
               />
             </div>
           </details>
         </div>
 
         {/* Privacy notice banner */}
-        <div className="text-[11px] text-chestnut-500 bg-paper-muted p-3 rounded-lg border border-paper-border">
-          🔒 <strong className="text-espresso-800">안내:</strong> 업로드하신 문서는 면접 질문 도출 및 원문 대조를 위해 외부 AI 모델(Google Gemini)로 전송되며, 영구 보관되지 않습니다.
+        <div className="text-[11px] text-chestnut-500 dark:text-darkpaper-subtext bg-paper-muted dark:bg-darkpaper-muted p-3 rounded-lg border border-paper-border dark:border-darkpaper-border">
+          🔒 <strong className="text-espresso-800 dark:text-darkpaper-text">안내:</strong> 업로드하신 문서는 면접 질문 도출 및 원문 대조를 위해 외부 AI 모델(Google Gemini)로 전송되며, 영구 보관되지 않습니다.
         </div>
 
         {/* Submit Button */}
